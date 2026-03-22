@@ -1,5 +1,6 @@
 import { useState } from "react";
 import "@/App.css";
+import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 
 import Navigation from "./components/Navigation";
 import Hero from "./components/Hero";
@@ -10,7 +11,38 @@ import GiveSection from "./components/GiveSection";
 import Footer from "./components/Footer";
 import PlanVisitModal from "./components/PlanVisitModal";
 
-function App() {
+// Pages
+import JesusPage from "./pages/JesusPage";
+import AboutPage from "./pages/AboutPage";
+import VisionPage from "./pages/VisionPage";
+import PastorsMessagePage from "./pages/PastorsMessagePage";
+import EventsPage from "./pages/EventsPage";
+import SydneyLocationPage from "./pages/SydneyLocationPage";
+import ContactPage from "./pages/ContactPage";
+
+function HomePage({ onPlanVisit }) {
+  return (
+    <>
+      <Hero onPlanVisit={onPlanVisit} />
+      <AboutSection />
+      <MinistriesSection />
+      <SermonSection />
+      <GiveSection />
+    </>
+  );
+}
+
+function ScrollToTop() {
+  const { pathname } = useLocation();
+  
+  useState(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+  
+  return null;
+}
+
+function AppContent() {
   const [isPlanVisitOpen, setIsPlanVisitOpen] = useState(false);
 
   const openPlanVisit = () => setIsPlanVisitOpen(true);
@@ -18,14 +50,20 @@ function App() {
 
   return (
     <div className="App" data-testid="app-container">
+      <ScrollToTop />
       <Navigation onPlanVisit={openPlanVisit} />
       
       <main>
-        <Hero onPlanVisit={openPlanVisit} />
-        <AboutSection />
-        <MinistriesSection />
-        <SermonSection />
-        <GiveSection />
+        <Routes>
+          <Route path="/" element={<HomePage onPlanVisit={openPlanVisit} />} />
+          <Route path="/jesus" element={<JesusPage />} />
+          <Route path="/about" element={<AboutPage />} />
+          <Route path="/vision" element={<VisionPage />} />
+          <Route path="/pastors-message" element={<PastorsMessagePage />} />
+          <Route path="/events" element={<EventsPage />} />
+          <Route path="/sydney" element={<SydneyLocationPage />} />
+          <Route path="/contact" element={<ContactPage />} />
+        </Routes>
       </main>
       
       <Footer />
@@ -35,6 +73,14 @@ function App() {
         onClose={closePlanVisit} 
       />
     </div>
+  );
+}
+
+function App() {
+  return (
+    <BrowserRouter>
+      <AppContent />
+    </BrowserRouter>
   );
 }
 

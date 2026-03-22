@@ -1,19 +1,54 @@
-import { useState, useEffect } from 'react';
-import { Menu, X, MapPin, Calendar } from 'lucide-react';
+import { useState, useEffect, useRef } from 'react';
+import { Link, useLocation } from 'react-router-dom';
+import { Menu, X, MapPin, ChevronDown } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
 const LOGO_URL = "https://customer-assets.emergentagent.com/job_sanctuary-experience/artifacts/yk2x35i0_image.png";
 
 const navItems = [
-  { name: 'About', href: '#about' },
-  { name: 'Ministries', href: '#ministries' },
-  { name: 'Watch', href: '#sermons' },
-  { name: 'Give', href: '#give' },
+  { name: 'Jesus', href: '/jesus' },
+  { 
+    name: 'I Am New', 
+    href: '#',
+    dropdown: [
+      { name: 'About Us', href: '/about' },
+      { name: 'Vision', href: '/vision' },
+      { name: "Pastor's Message", href: '/pastors-message' },
+    ]
+  },
+  { name: 'Events', href: '/events' },
+  { 
+    name: 'Locations', 
+    href: '#',
+    dropdown: [
+      { name: 'Sydney', href: '/sydney' },
+    ]
+  },
+  { 
+    name: 'Connect', 
+    href: '#',
+    dropdown: [
+      { name: 'Ministries', href: '/#ministries' },
+      { name: 'Sermons', href: '/#sermons' },
+      { name: 'Give', href: '/#give' },
+    ]
+  },
+  { 
+    name: 'Get In Touch', 
+    href: '#',
+    dropdown: [
+      { name: 'Contact Us', href: '/contact' },
+      { name: 'Plan Your Visit', href: '#plan-visit' },
+    ]
+  },
 ];
 
 export default function Navigation({ onPlanVisit }) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [openDropdown, setOpenDropdown] = useState(null);
+  const dropdownRef = useRef(null);
+  const location = useLocation();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -23,12 +58,45 @@ export default function Navigation({ onPlanVisit }) {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const scrollToSection = (href) => {
-    const element = document.querySelector(href);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
+        setOpenDropdown(null);
+      }
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, []);
+
+  useEffect(() => {
     setIsMobileMenuOpen(false);
+    setOpenDropdown(null);
+  }, [location]);
+
+  const handleNavClick = (item, subItem = null) => {
+    if (subItem?.href === '#plan-visit') {
+      onPlanVisit();
+      setOpenDropdown(null);
+      setIsMobileMenuOpen(false);
+      return;
+    }
+
+    if (subItem?.href?.startsWith('/#')) {
+      const sectionId = subItem.href.replace('/#', '');
+      if (location.pathname === '/') {
+        const element = document.getElementById(sectionId);
+        if (element) {
+          element.scrollIntoView({ behavior: 'smooth' });
+        }
+      }
+    }
+    
+    setOpenDropdown(null);
+    setIsMobileMenuOpen(false);
+  };
+
+  const toggleDropdown = (name) => {
+    setOpenDropdown(openDropdown === name ? null : name);
   };
 
   return (
@@ -43,8 +111,8 @@ export default function Navigation({ onPlanVisit }) {
       >
         <div className="max-w-7xl mx-auto px-6 md:px-12 flex items-center justify-between">
           {/* Logo */}
-          <a
-            href="/"
+          <Link
+            to="/"
             data-testid="logo-link"
             className="flex items-center gap-3 group"
           >
@@ -53,42 +121,87 @@ export default function Navigation({ onPlanVisit }) {
               alt="Life Sanctuary Church"
               className="h-10 w-auto transition-transform duration-300 group-hover:scale-105"
             />
-            <span className={`font-heading text-lg font-semibold hidden sm:block transition-colors ${
-              isScrolled ? 'text-white' : 'text-white'
-            }`}>
+            <span className="font-heading text-lg font-semibold hidden sm:block text-white">
               Life Sanctuary
             </span>
-          </a>
+          </Link>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center gap-8">
+          <div className="hidden lg:flex items-center gap-6" ref={dropdownRef}>
             {navItems.map((item) => (
-              <button
-                key={item.name}
-                onClick={() => scrollToSection(item.href)}
-                data-testid={`nav-${item.name.toLowerCase()}`}
-                className={`font-body text-sm tracking-wide transition-all duration-300 hover:opacity-70 ${
-                  isScrolled ? 'text-white/90 hover:text-white' : 'text-white/90 hover:text-white'
-                }`}
-              >
-                {item.name}
-              </button>
+              <div key={item.name} className="relative">
+                {item.dropdown ? (
+                  <>
+                    <button
+                      onClick={() => toggleDropdown(item.name)}
+                      data-testid={`nav-${item.name.toLowerCase().replace(/\s+/g, '-')}`}
+                      className="flex items-center gap-1 font-body text-sm tracking-wide transition-all duration-300 text-white/90 hover:text-white"
+                    >
+                      {item.name}
+                      <ChevronDown className={`w-4 h-4 transition-transform ${openDropdown === item.name ? 'rotate-180' : ''}`} />
+                    </button>
+                    <AnimatePresence>
+                      {openDropdown === item.name && (
+                        <motion.div
+                          initial={{ opacity: 0, y: 10 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          exit={{ opacity: 0, y: 10 }}
+                          className="absolute top-full left-0 mt-2 w-48 bg-white rounded-xl shadow-xl overflow-hidden"
+                        >
+                          {item.dropdown.map((subItem) => (
+                            subItem.href === '#plan-visit' ? (
+                              <button
+                                key={subItem.name}
+                                onClick={() => handleNavClick(item, subItem)}
+                                data-testid={`nav-dropdown-${subItem.name.toLowerCase().replace(/\s+/g, '-')}`}
+                                className="block w-full text-left px-4 py-3 text-sm text-slate-700 hover:bg-slate-50 hover:text-[#D4AF37] transition-colors"
+                              >
+                                {subItem.name}
+                              </button>
+                            ) : subItem.href.startsWith('/#') ? (
+                              <Link
+                                key={subItem.name}
+                                to={subItem.href}
+                                onClick={() => handleNavClick(item, subItem)}
+                                data-testid={`nav-dropdown-${subItem.name.toLowerCase().replace(/\s+/g, '-')}`}
+                                className="block px-4 py-3 text-sm text-slate-700 hover:bg-slate-50 hover:text-[#D4AF37] transition-colors"
+                              >
+                                {subItem.name}
+                              </Link>
+                            ) : (
+                              <Link
+                                key={subItem.name}
+                                to={subItem.href}
+                                onClick={() => handleNavClick(item, subItem)}
+                                data-testid={`nav-dropdown-${subItem.name.toLowerCase().replace(/\s+/g, '-')}`}
+                                className="block px-4 py-3 text-sm text-slate-700 hover:bg-slate-50 hover:text-[#D4AF37] transition-colors"
+                              >
+                                {subItem.name}
+                              </Link>
+                            )
+                          ))}
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </>
+                ) : (
+                  <Link
+                    to={item.href}
+                    data-testid={`nav-${item.name.toLowerCase().replace(/\s+/g, '-')}`}
+                    className="font-body text-sm tracking-wide transition-all duration-300 text-white/90 hover:text-white"
+                  >
+                    {item.name}
+                  </Link>
+                )}
+              </div>
             ))}
-            <button
-              onClick={onPlanVisit}
-              data-testid="nav-plan-visit-btn"
-              className="bg-[#D4AF37] hover:bg-[#E8C547] text-slate-900 font-semibold px-6 py-2.5 rounded-full transition-all duration-300 hover:scale-105 flex items-center gap-2"
-            >
-              <Calendar className="w-4 h-4" />
-              Plan Your Visit
-            </button>
           </div>
 
           {/* Mobile Menu Button */}
           <button
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
             data-testid="mobile-menu-toggle"
-            className="md:hidden text-white p-2"
+            className="lg:hidden text-white p-2"
           >
             {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>
@@ -103,46 +216,88 @@ export default function Navigation({ onPlanVisit }) {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
             data-testid="mobile-menu"
-            className="fixed inset-0 z-40 bg-slate-900/98 backdrop-blur-lg pt-24 px-6 md:hidden"
+            className="fixed inset-0 z-40 bg-slate-900/98 backdrop-blur-lg pt-24 px-6 lg:hidden overflow-y-auto"
           >
-            <div className="flex flex-col gap-6">
+            <div className="flex flex-col gap-4">
               {navItems.map((item, index) => (
-                <motion.button
-                  key={item.name}
-                  initial={{ opacity: 0, x: -20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: index * 0.1 }}
-                  onClick={() => scrollToSection(item.href)}
-                  data-testid={`mobile-nav-${item.name.toLowerCase()}`}
-                  className="text-white text-2xl font-heading text-left py-3 border-b border-white/10"
-                >
-                  {item.name}
-                </motion.button>
+                <div key={item.name}>
+                  {item.dropdown ? (
+                    <>
+                      <motion.button
+                        initial={{ opacity: 0, x: -20 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        transition={{ delay: index * 0.05 }}
+                        onClick={() => toggleDropdown(item.name)}
+                        className="flex items-center justify-between w-full text-white text-xl font-heading py-3 border-b border-white/10"
+                      >
+                        {item.name}
+                        <ChevronDown className={`w-5 h-5 transition-transform ${openDropdown === item.name ? 'rotate-180' : ''}`} />
+                      </motion.button>
+                      <AnimatePresence>
+                        {openDropdown === item.name && (
+                          <motion.div
+                            initial={{ opacity: 0, height: 0 }}
+                            animate={{ opacity: 1, height: 'auto' }}
+                            exit={{ opacity: 0, height: 0 }}
+                            className="overflow-hidden"
+                          >
+                            {item.dropdown.map((subItem) => (
+                              subItem.href === '#plan-visit' ? (
+                                <button
+                                  key={subItem.name}
+                                  onClick={() => handleNavClick(item, subItem)}
+                                  className="block w-full text-left text-white/70 text-lg py-2 pl-4"
+                                >
+                                  {subItem.name}
+                                </button>
+                              ) : (
+                                <Link
+                                  key={subItem.name}
+                                  to={subItem.href}
+                                  onClick={() => handleNavClick(item, subItem)}
+                                  className="block text-white/70 text-lg py-2 pl-4"
+                                >
+                                  {subItem.name}
+                                </Link>
+                              )
+                            ))}
+                          </motion.div>
+                        )}
+                      </AnimatePresence>
+                    </>
+                  ) : (
+                    <motion.div
+                      initial={{ opacity: 0, x: -20 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ delay: index * 0.05 }}
+                    >
+                      <Link
+                        to={item.href}
+                        onClick={() => setIsMobileMenuOpen(false)}
+                        className="block text-white text-xl font-heading py-3 border-b border-white/10"
+                      >
+                        {item.name}
+                      </Link>
+                    </motion.div>
+                  )}
+                </div>
               ))}
-              <motion.button
+
+              <motion.div
                 initial={{ opacity: 0, x: -20 }}
                 animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: 0.4 }}
-                onClick={() => {
-                  onPlanVisit();
-                  setIsMobileMenuOpen(false);
-                }}
-                data-testid="mobile-plan-visit-btn"
-                className="mt-4 bg-[#D4AF37] hover:bg-[#E8C547] text-slate-900 font-semibold px-8 py-4 rounded-full transition-all flex items-center justify-center gap-2"
+                transition={{ delay: 0.3 }}
+                className="mt-6 pt-6 border-t border-white/10"
               >
-                <Calendar className="w-5 h-5" />
-                Plan Your Visit
-              </motion.button>
-
-              <div className="mt-8 pt-8 border-t border-white/10">
                 <div className="flex items-center gap-3 text-white/70">
                   <MapPin className="w-5 h-5" />
                   <span className="font-body text-sm">Our Location</span>
                 </div>
                 <p className="text-white/50 text-sm mt-2 ml-8 font-body">
-                  Service Times: Sundays at 10:00 AM
+                  7/79 Williamson Road, Ingleburn NSW 2565<br />
+                  Sundays at 4:30 PM
                 </p>
-              </div>
+              </motion.div>
             </div>
           </motion.div>
         )}

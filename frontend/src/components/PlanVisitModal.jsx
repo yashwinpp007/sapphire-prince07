@@ -120,14 +120,14 @@ export default function PlanVisitModal({ isOpen, onClose }) {
                   <span className="font-body text-slate-700 font-medium">Our Location</span>
                 </div>
                 <p className="font-body text-slate-500 text-sm ml-8">
-                  123 Church Street, City, State 12345
+                  7/79 Williamson Road, Ingleburn, NSW 2565
                 </p>
                 <div className="flex items-center gap-3 mt-4 mb-3">
                   <Calendar className="w-5 h-5 text-[#D4AF37]" />
                   <span className="font-body text-slate-700 font-medium">Service Times</span>
                 </div>
                 <p className="font-body text-slate-500 text-sm ml-8">
-                  Sundays at 10:00 AM
+                  Sundays at 4:30 PM
                 </p>
               </div>
               <button

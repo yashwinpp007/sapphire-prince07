@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { motion, useInView } from 'framer-motion';
-import { MapPin, Clock, Phone, Mail, Youtube, Instagram, Facebook, ArrowRight, Send } from 'lucide-react';
+import { MapPin, Clock, Mail, Youtube, Instagram, Facebook, ArrowRight, Send } from 'lucide-react';
 
 const LOGO_URL = "https://customer-assets.emergentagent.com/job_sanctuary-experience/artifacts/yk2x35i0_image.png";
 
@@ -20,11 +21,11 @@ export default function Footer() {
   };
 
   const quickLinks = [
-    { name: 'About Us', href: '#about' },
-    { name: 'Ministries', href: '#ministries' },
-    { name: 'Sermons', href: '#sermons' },
-    { name: 'Give', href: '#give' },
-    { name: 'Plan Your Visit', href: '#' }
+    { name: 'About Us', href: '/about' },
+    { name: 'Our Vision', href: '/vision' },
+    { name: 'Events', href: '/events' },
+    { name: 'Sydney Location', href: '/sydney' },
+    { name: 'Contact Us', href: '/contact' }
   ];
 
   const socialLinks = [
@@ -123,14 +124,14 @@ export default function Footer() {
             <ul className="space-y-3">
               {quickLinks.map((link) => (
                 <li key={link.name}>
-                  <a
-                    href={link.href}
+                  <Link
+                    to={link.href}
                     data-testid={`footer-link-${link.name.toLowerCase().replace(/\s+/g, '-')}`}
                     className="font-body text-white/60 hover:text-[#D4AF37] transition-colors flex items-center gap-2 group"
                   >
                     <ArrowRight className="w-4 h-4 opacity-0 -ml-5 group-hover:opacity-100 group-hover:ml-0 transition-all" />
                     {link.name}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -144,21 +145,7 @@ export default function Footer() {
                 <Clock className="w-5 h-5 text-[#D4AF37] mt-0.5" />
                 <div>
                   <p className="font-body text-white font-medium">Sunday Service</p>
-                  <p className="font-body text-white/60 text-sm">10:00 AM</p>
-                </div>
-              </div>
-              <div className="flex items-start gap-3">
-                <Clock className="w-5 h-5 text-[#D4AF37] mt-0.5" />
-                <div>
-                  <p className="font-body text-white font-medium">Wednesday Bible Study</p>
-                  <p className="font-body text-white/60 text-sm">7:00 PM</p>
-                </div>
-              </div>
-              <div className="flex items-start gap-3">
-                <Clock className="w-5 h-5 text-[#D4AF37] mt-0.5" />
-                <div>
-                  <p className="font-body text-white font-medium">Friday Youth Night</p>
-                  <p className="font-body text-white/60 text-sm">7:00 PM</p>
+                  <p className="font-body text-white/60 text-sm">4:30 PM</p>
                 </div>
               </div>
             </div>
@@ -172,16 +159,10 @@ export default function Footer() {
                 <MapPin className="w-5 h-5 text-[#D4AF37] mt-0.5" />
                 <div>
                   <p className="font-body text-white/60 text-sm">
-                    123 Church Street<br />
-                    City, State 12345
+                    7/79 Williamson Road<br />
+                    Ingleburn, NSW 2565
                   </p>
                 </div>
-              </div>
-              <div className="flex items-start gap-3">
-                <Phone className="w-5 h-5 text-[#D4AF37] mt-0.5" />
-                <p className="font-body text-white/60 text-sm">
-                  (555) 123-4567
-                </p>
               </div>
               <div className="flex items-start gap-3">
                 <Mail className="w-5 h-5 text-[#D4AF37] mt-0.5" />
