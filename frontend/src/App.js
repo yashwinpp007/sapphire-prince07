@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import "@/App.css";
 import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 
@@ -19,6 +19,11 @@ import PastorsMessagePage from "./pages/PastorsMessagePage";
 import EventsPage from "./pages/EventsPage";
 import SydneyLocationPage from "./pages/SydneyLocationPage";
 import ContactPage from "./pages/ContactPage";
+import LeadershipPage from "./pages/LeadershipPage";
+import ConnectGroupsPage from "./pages/ConnectGroupsPage";
+import LSCKidsPage from "./pages/LSCKidsPage";
+import LSCWomenPage from "./pages/LSCWomenPage";
+import SanctuaryYouthPage from "./pages/SanctuaryYouthPage";
 
 function HomePage({ onPlanVisit }) {
   return (
@@ -35,7 +40,7 @@ function HomePage({ onPlanVisit }) {
 function ScrollToTop() {
   const { pathname } = useLocation();
   
-  useState(() => {
+  useEffect(() => {
     window.scrollTo(0, 0);
   }, [pathname]);
   
@@ -60,9 +65,14 @@ function AppContent() {
           <Route path="/about" element={<AboutPage />} />
           <Route path="/vision" element={<VisionPage />} />
           <Route path="/pastors-message" element={<PastorsMessagePage />} />
+          <Route path="/leadership" element={<LeadershipPage />} />
           <Route path="/events" element={<EventsPage />} />
           <Route path="/sydney" element={<SydneyLocationPage />} />
           <Route path="/contact" element={<ContactPage />} />
+          <Route path="/connect-groups" element={<ConnectGroupsPage />} />
+          <Route path="/lsc-kids" element={<LSCKidsPage />} />
+          <Route path="/lsc-women" element={<LSCWomenPage />} />
+          <Route path="/sanctuary-youth" element={<SanctuaryYouthPage />} />
         </Routes>
       </main>
       

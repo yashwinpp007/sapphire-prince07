@@ -95,7 +95,7 @@ export default function Footer() {
                 className="h-12 w-auto"
               />
               <span className="font-heading text-xl font-semibold">
-                Life Sanctuary
+                Life Sanctuary Church
               </span>
             </div>
             <p className="font-body text-white/60 text-sm leading-relaxed mb-6">

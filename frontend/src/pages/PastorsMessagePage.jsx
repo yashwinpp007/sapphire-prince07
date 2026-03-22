@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion';
 import { Quote } from 'lucide-react';
 
-const PASTOR_IMAGE = "https://images.pexels.com/photos/5875391/pexels-photo-5875391.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940";
+const PASTOR_IMAGE = "https://customer-assets.emergentagent.com/job_sanctuary-experience/artifacts/1q40neg7_image.png";
 
 export default function PastorsMessagePage() {
   return (

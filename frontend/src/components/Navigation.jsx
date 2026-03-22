@@ -14,6 +14,7 @@ const navItems = [
       { name: 'About Us', href: '/about' },
       { name: 'Vision', href: '/vision' },
       { name: "Pastor's Message", href: '/pastors-message' },
+      { name: 'Leadership', href: '/leadership' },
     ]
   },
   { name: 'Events', href: '/events' },
@@ -28,7 +29,10 @@ const navItems = [
     name: 'Connect', 
     href: '#',
     dropdown: [
-      { name: 'Ministries', href: '/#ministries' },
+      { name: 'Connect Groups', href: '/connect-groups' },
+      { name: 'Sanctuary Youth', href: '/sanctuary-youth' },
+      { name: 'LSC Kids', href: '/lsc-kids' },
+      { name: 'LSC Women', href: '/lsc-women' },
       { name: 'Sermons', href: '/#sermons' },
       { name: 'Give', href: '/#give' },
     ]
@@ -122,7 +126,7 @@ export default function Navigation({ onPlanVisit }) {
               className="h-10 w-auto transition-transform duration-300 group-hover:scale-105"
             />
             <span className="font-heading text-lg font-semibold hidden sm:block text-white">
-              Life Sanctuary
+              Life Sanctuary Church
             </span>
           </Link>
 
