@@ -47,8 +47,8 @@ export default function Hero({ onPlanVisit }) {
           transition={{ duration: 0.8, delay: 0.4 }}
           className="font-heading text-5xl md:text-7xl lg:text-8xl text-white font-bold leading-tight mb-6"
         >
-          Transforming Lives
-          <span className="block text-gold-gradient">Through Jesus Christ</span>
+          Love Serve
+          <span className="block text-gold-gradient">Connect</span>
         </motion.h1>
 
         <motion.p
