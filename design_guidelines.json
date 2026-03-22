@@ -1,0 +1,168 @@
+{
+  "design_system": {
+    "brand_identity": {
+      "name": "Life Sanctuary Church",
+      "tone": "Premium, Cinematic, Welcoming, Spiritual, Reverent, Modern",
+      "archetype": "Jewel & Luxury (Sanctuary Variant)",
+      "theme_mode": "light",
+      "logo_concept": "White symbol on black/dark background representing unified community (converging shapes)"
+    },
+    "typography": {
+      "font_family_headings": "Playfair Display, serif",
+      "font_family_body": "DM Sans, sans-serif",
+      "font_family_accent": "Cinzel, serif",
+      "scale": {
+        "h1": "text-6xl md:text-8xl tracking-tight leading-none font-bold",
+        "h2": "text-4xl md:text-6xl tracking-tight font-semibold",
+        "h3": "text-2xl md:text-4xl tracking-normal font-medium",
+        "body": "text-base md:text-lg leading-relaxed text-slate-600",
+        "caption": "text-xs tracking-[0.2em] uppercase font-bold text-gold-600"
+      }
+    },
+    "colors": {
+      "primary": {
+        "name": "Sanctuary White",
+        "value": "#FFFFFF",
+        "utility": "bg-white"
+      },
+      "secondary": {
+        "name": "Deep Slate",
+        "value": "#1A202C",
+        "utility": "bg-slate-900",
+        "text": "text-slate-900"
+      },
+      "accent": {
+        "name": "Sacred Gold",
+        "value": "#D4AF37",
+        "utility": "bg-yellow-600",
+        "text": "text-yellow-600"
+      },
+      "neutral": {
+        "name": "Stone Grey",
+        "value": "#F7FAFC",
+        "utility": "bg-slate-50"
+      },
+      "gradients": {
+        "hero_overlay": "bg-gradient-to-b from-black/60 via-black/30 to-transparent",
+        "gold_shimmer": "bg-gradient-to-r from-yellow-200 via-yellow-400 to-yellow-600"
+      }
+    },
+    "spacing": {
+      "container_padding": "px-6 md:px-12 lg:px-24",
+      "section_spacing": "py-24 md:py-32",
+      "card_padding": "p-8"
+    },
+    "border_radius": {
+      "default": "rounded-none",
+      "buttons": "rounded-full",
+      "cards": "rounded-xl",
+      "inputs": "rounded-md"
+    },
+    "shadows": {
+      "card": "shadow-[0_8px_30px_rgb(0,0,0,0.04)]",
+      "floating": "shadow-[0_20px_50px_rgba(8,_112,_184,_0.1)]",
+      "text_glow": "drop-shadow-[0_0_15px_rgba(255,255,255,0.5)]"
+    }
+  },
+  "layout_strategies": {
+    "hero_section": {
+      "type": "Cinematic Fullscreen",
+      "structure": "absolute inset-0 video/image background + z-10 content overlay",
+      "animation": "Fade in text with staggering, slow zoom background",
+      "elements": [
+        "Floating Nav (transparent to solid on scroll)",
+        "Hero Text (Center aligned, massive Playfair Display)",
+        "Primary CTA (Plan Your Visit - Pill shape)",
+        "Secondary CTA (Watch Sermon - Underline text)"
+      ]
+    },
+    "bento_grid": {
+      "type": "Asymmetric Mosaic",
+      "columns": "grid-cols-1 md:grid-cols-3 lg:grid-cols-4",
+      "gap": "gap-6",
+      "usage": "Ministries Showcase (Youth, Kids, Worship, Outreach)"
+    },
+    "plan_visit_flow": {
+      "type": "Multi-step Modal Wizard",
+      "steps": [
+        "Welcome & Date Selection",
+        "Family & Kids Info",
+        "Confirmation & VIP Pass"
+      ],
+      "style": "Clean, distraction-free modal with progress bar"
+    }
+  },
+  "components": {
+    "buttons": {
+      "primary": "bg-slate-900 text-white hover:bg-slate-800 rounded-full px-8 py-4 transition-all hover:scale-105",
+      "secondary": "border border-slate-200 hover:border-slate-900 text-slate-900 rounded-full px-8 py-4 transition-all",
+      "ghost": "text-slate-600 hover:text-slate-900 hover:underline underline-offset-4"
+    },
+    "cards": {
+      "ministry": "group relative overflow-hidden rounded-xl bg-slate-50 hover:shadow-xl transition-all duration-500",
+      "sermon": "flex flex-col gap-4 group cursor-pointer"
+    },
+    "navigation": {
+      "style": "Floating glassmorphism",
+      "classes": "fixed top-0 w-full z-50 transition-all duration-300 backdrop-blur-md border-b border-white/10"
+    }
+  },
+  "assets": {
+    "images": [
+      {
+        "category": "Hero Background",
+        "url": "https://images.unsplash.com/photo-1653003956303-22a1e422a2ea?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1NzZ8MHwxfHNlYXJjaHwzfHxjaW5lbWF0aWMlMjB3b3JzaGlwJTIwY2h1cmNoJTIwc2VydmljZSUyMGhhbmRzJTIwcmFpc2VkJTIwbGlnaHRpbmd8ZW58MHx8fHwxNzc0MTQzNzg2fDA&ixlib=rb-4.1.0&q=85",
+        "alt": "Cinematic worship service with hands raised",
+        "placement": "Homepage Hero Section (with dark overlay)"
+      },
+      {
+        "category": "Community/About",
+        "url": "https://images.pexels.com/photos/4920841/pexels-photo-4920841.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "alt": "Diverse group talking and laughing",
+        "placement": "About Section / Plan Your Visit Teaser"
+      },
+      {
+        "category": "Youth Ministry",
+        "url": "https://images.pexels.com/photos/4835468/pexels-photo-4835468.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "alt": "Teenagers hanging out",
+        "placement": "Ministries Grid - Youth Card"
+      },
+      {
+        "category": "Background Texture",
+        "url": "https://images.unsplash.com/photo-1760784213106-5ee511ace879?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NjZ8MHwxfHNlYXJjaHwzfHxtaW5pbWFsJTIwYWJzdHJhY3QlMjBnb2xkJTIwbGlnaHQlMjB0ZXh0dXJlJTIwYmFja2dyb3VuZHxlbnwwfHx8fDE3NzQxNDM3ODl8MA&ixlib=rb-4.1.0&q=85",
+        "alt": "Gold texture background",
+        "placement": "Giving Section Background or Footer Texture"
+      }
+    ],
+    "icons": {
+      "library": "lucide-react",
+      "sets": ["MapPin", "Calendar", "Heart", "Play", "Menu", "X", "ArrowRight", "Youtube", "Instagram", "Facebook"]
+    }
+  },
+  "animation_guidelines": {
+    "transitions": "transition-all duration-300 ease-out",
+    "scroll_trigger": "Use IntersectionObserver to fade-in elements up (translate-y-10 -> 0, opacity 0 -> 1)",
+    "micro_interactions": "Buttons scale 1.05 on hover, Links have moving underline"
+  },
+  "accessibility_rules": {
+    "contrast": "Ensure text on images has sufficient overlay (bg-black/40+)",
+    "focus_states": "Visible focus rings on all interactive elements",
+    "html_structure": "Use semantic HTML (main, section, article, nav, footer)"
+  },
+  "instructions_to_main_agent": [
+    "1. SETUP: Install 'lucide-react' and 'framer-motion' if not present.",
+    "2. CLEANUP: Remove default React logos and CSS. Set global font families in index.css.",
+    "3. HERO: Build the Hero with the provided Worship image. Add a 'Plan Your Visit' button that triggers a Modal.",
+    "4. COMPONENTS: Customize Shadcn UI components. Remove default sharp corners if 'rounded-xl' is specified. Use 'Dialog' for the Visit Modal.",
+    "5. MOCK DATA: Create a 'sermons.js' data file with 4-6 mock sermons (Title, Series, Speaker, Thumbnail URL). Use the provided Youtube link as the destination for 'Watch Now'.",
+    "6. SECTIONS: Implement 'Ministries' as a Bento Grid. Implement 'Give' as a clean card with 'Tithely' or 'PushPay' visual cues (mock only).",
+    "7. FOOTER: Large footer with 'Service Times' and 'Location' clearly visible.",
+    "8. RESPONSIVE: Ensure the Hero text scales down on mobile and Navigation turns into a Hamburger menu."
+  ],
+  "universal_guidelines": {
+    "do_not_center_everything": "Use left alignment for body text, only center headings if necessary for balance.",
+    "avoid_ai_slop": "Do not use generic blue gradients. Use the defined Gold/Slate palette.",
+    "spacing_is_luxury": "Use py-24 or py-32 for section spacing. Don't crowd elements.",
+    "glassmorphism": "Use backdrop-blur-md for the Sticky Nav."
+  }
+}
