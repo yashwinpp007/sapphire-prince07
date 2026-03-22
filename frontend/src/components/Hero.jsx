@@ -45,9 +45,11 @@ export default function Hero({ onPlanVisit }) {
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.4 }}
-          className="font-gotham text-4xl md:text-6xl lg:text-7xl text-white leading-tight mb-6 uppercase whitespace-nowrap"
+          className="font-gotham text-3xl sm:text-4xl md:text-6xl lg:text-7xl text-white leading-tight mb-6 uppercase"
         >
-          LOVE SERVE CONNECT
+          <span className="block sm:inline">LOVE</span>{' '}
+          <span className="block sm:inline">SERVE</span>{' '}
+          <span className="block sm:inline">CONNECT</span>
         </motion.h1>
 
         <motion.p

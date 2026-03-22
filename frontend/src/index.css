@@ -25,6 +25,11 @@
   scroll-behavior: smooth;
 }
 
+html, body {
+  overflow-x: hidden;
+  max-width: 100vw;
+}
+
 body {
   margin: 0;
   font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -32,6 +37,10 @@ body {
   -moz-osx-font-smoothing: grayscale;
   background-color: var(--sanctuary-white);
   color: var(--deep-slate);
+}
+
+#root {
+  overflow-x: hidden;
 }
 
 h1, h2, h3, h4, h5, h6 {

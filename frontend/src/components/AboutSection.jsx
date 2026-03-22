@@ -16,9 +16,9 @@ export default function AboutSection() {
       ref={ref}
       className="relative py-24 md:py-32 bg-white overflow-hidden"
     >
-      {/* Decorative elements */}
-      <div className="absolute top-0 right-0 w-96 h-96 bg-[#D4AF37]/5 rounded-full blur-3xl" />
-      <div className="absolute bottom-0 left-0 w-72 h-72 bg-slate-100 rounded-full blur-3xl" />
+      {/* Decorative elements - hidden on mobile to prevent overflow */}
+      <div className="absolute top-0 right-0 w-96 h-96 bg-[#D4AF37]/5 rounded-full blur-3xl hidden md:block" />
+      <div className="absolute bottom-0 left-0 w-72 h-72 bg-slate-100 rounded-full blur-3xl hidden md:block" />
 
       <div className="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
         <div className="grid lg:grid-cols-2 gap-16 items-center">
@@ -94,9 +94,9 @@ export default function AboutSection() {
               </div>
             </div>
 
-            {/* Floating decoration */}
-            <div className="absolute -top-6 -right-6 w-24 h-24 bg-[#D4AF37] rounded-full opacity-20 blur-xl" />
-            <div className="absolute -bottom-6 -left-6 w-32 h-32 bg-slate-900 rounded-full opacity-10 blur-xl" />
+            {/* Floating decoration - hidden on mobile to prevent overflow */}
+            <div className="absolute -top-6 -right-6 w-24 h-24 bg-[#D4AF37] rounded-full opacity-20 blur-xl hidden md:block" />
+            <div className="absolute -bottom-6 -left-6 w-32 h-32 bg-slate-900 rounded-full opacity-10 blur-xl hidden md:block" />
           </motion.div>
         </div>
       </div>
