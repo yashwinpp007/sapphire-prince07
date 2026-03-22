@@ -220,7 +220,7 @@ export default function Navigation({ onPlanVisit }) {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
             data-testid="mobile-menu"
-            className="fixed inset-0 z-40 bg-slate-900/98 backdrop-blur-lg pt-24 px-6 lg:hidden overflow-y-auto"
+            className="fixed inset-0 z-40 bg-slate-900 pt-24 px-6 lg:hidden overflow-y-auto"
           >
             <div className="flex flex-col gap-4">
               {navItems.map((item, index) => (
