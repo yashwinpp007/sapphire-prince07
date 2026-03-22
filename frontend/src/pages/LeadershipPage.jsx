@@ -1,18 +1,10 @@
 import { motion } from 'framer-motion';
 import { Users, Heart, Star } from 'lucide-react';
 
-const PASTOR_IMAGE = "https://customer-assets.emergentagent.com/job_sanctuary-experience/artifacts/1q40neg7_image.png";
+const SENIOR_PASTORS_IMAGE = "https://customer-assets.emergentagent.com/job_sanctuary-experience/artifacts/1q40neg7_image.png";
+const PASTORAL_TEAM_IMAGE = "https://customer-assets.emergentagent.com/job_sanctuary-experience/artifacts/ekso28vw_image.png";
 
 export default function LeadershipPage() {
-  const leaders = [
-    {
-      name: "Pastor & First Lady",
-      role: "Senior Pastors",
-      image: PASTOR_IMAGE,
-      description: "Leading Life Sanctuary Church with a heart for God and a passion for people. Together, they shepherd our congregation with love, wisdom, and dedication to the Apostolic faith."
-    }
-  ];
-
   return (
     <div className="min-h-screen bg-white">
       {/* Hero Section */}
@@ -37,7 +29,7 @@ export default function LeadershipPage() {
         </div>
       </section>
 
-      {/* Content */}
+      {/* Senior Pastors Section */}
       <section className="py-20 md:py-28">
         <div className="max-w-5xl mx-auto px-6 md:px-12">
           <motion.div
@@ -45,47 +37,106 @@ export default function LeadershipPage() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
-            className="text-center mb-16"
+            className="text-center mb-12"
           >
-            <h2 className="font-heading text-3xl md:text-4xl text-slate-900 font-bold mb-4">
-              Our Pastoral Team
+            <span className="font-accent text-[#D4AF37] text-xs tracking-[0.3em] uppercase mb-4 block">
+              Senior Pastors
+            </span>
+            <h2 className="font-heading text-3xl md:text-4xl text-slate-900 font-bold">
+              Sainu & Shincy Pulickal
             </h2>
-            <p className="font-body text-slate-600 text-lg max-w-2xl mx-auto">
-              Dedicated servants of God committed to leading our church family with integrity, 
-              love, and a passion for the gospel.
-            </p>
           </motion.div>
 
-          {/* Leadership Cards */}
-          <div className="grid md:grid-cols-1 gap-12 max-w-2xl mx-auto">
-            {leaders.map((leader, index) => (
-              <motion.div
-                key={leader.name}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: index * 0.1 }}
-                className="text-center"
-              >
-                <div className="relative w-64 h-64 mx-auto mb-6 rounded-2xl overflow-hidden shadow-xl">
-                  <img
-                    src={leader.image}
-                    alt={leader.name}
-                    className="w-full h-full object-cover object-top"
-                  />
-                </div>
-                <h3 className="font-heading text-2xl text-slate-900 font-bold mb-1">
-                  {leader.name}
-                </h3>
-                <p className="font-accent text-[#D4AF37] text-sm tracking-wide mb-4">
-                  {leader.role}
+          <div className="grid md:grid-cols-2 gap-12 items-center mb-20">
+            {/* Image */}
+            <motion.div
+              initial={{ opacity: 0, x: -30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.8 }}
+            >
+              <div className="relative rounded-2xl overflow-hidden shadow-xl">
+                <img
+                  src={SENIOR_PASTORS_IMAGE}
+                  alt="Pastors Sainu and Shincy Pulickal"
+                  className="w-full h-auto"
+                />
+              </div>
+            </motion.div>
+
+            {/* Content */}
+            <motion.div
+              initial={{ opacity: 0, x: 30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.8, delay: 0.2 }}
+            >
+              <div className="font-body text-slate-600 text-base leading-relaxed space-y-5">
+                <p>
+                  Sainu and Shincy Pulickal serve as the Senior Pastors of Life Sanctuary Church. 
+                  Ps Sainu is a good teacher and preacher of the Word of God. He is blessed with 
+                  the gift to reach out to people, befriend them and lead them to Jesus Christ.
                 </p>
-                <p className="font-body text-slate-600 leading-relaxed max-w-lg mx-auto">
-                  {leader.description}
+                <p>
+                  He completed his Bachelor of Divinity from the University of Serampore. Serving 
+                  as a Bible college teacher and preacher for many years, he was also involved in 
+                  youth ministry mainly among college students as part of the Inter Collegiate 
+                  Prayer Fellowship (ICPF) in India. He is also a trained counselor, with a 
+                  Diploma in Counselling.
                 </p>
-              </motion.div>
-            ))}
+                <p>
+                  Shincy, who is also a credentialed minister, is actively involved in the church 
+                  ministry along with her husband. She is in charge of the Kids ministry and has 
+                  successfully compiled a twelve-book collection for Sanctuary Kids.
+                </p>
+              </div>
+            </motion.div>
           </div>
+
+          {/* Pastoral Team Section */}
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8 }}
+            className="bg-slate-50 rounded-3xl p-8 md:p-12"
+          >
+            <div className="text-center mb-10">
+              <span className="font-accent text-[#D4AF37] text-xs tracking-[0.3em] uppercase mb-4 block">
+                Pastoral Team
+              </span>
+              <h2 className="font-heading text-2xl md:text-3xl text-slate-900 font-bold mb-6">
+                Leading Together in Unity
+              </h2>
+              <p className="font-body text-slate-600 text-base leading-relaxed max-w-3xl mx-auto">
+                At LSC, we have a dedicated Pastoral Team who work together to shape the vision 
+                and direction of the church in unity and love. The team is involved in making 
+                important decisions, counselling and catering to the spiritual needs of our 
+                Church family.
+              </p>
+            </div>
+
+            {/* Team Image */}
+            <div className="max-w-2xl mx-auto mb-8">
+              <div className="rounded-2xl overflow-hidden shadow-lg">
+                <img
+                  src={PASTORAL_TEAM_IMAGE}
+                  alt="Life Sanctuary Church Pastoral Team"
+                  className="w-full h-auto"
+                />
+              </div>
+            </div>
+
+            {/* Team Members */}
+            <div className="text-center">
+              <p className="font-body text-slate-700 text-lg">
+                Currently, the team comprises of six people:
+              </p>
+              <p className="font-heading text-slate-900 text-xl font-semibold mt-3">
+                Sainu & Shincy Pulickal, Joseph & Susan Philip, Abison & Smitha Abraham
+              </p>
+            </div>
+          </motion.div>
 
           {/* Values */}
           <motion.div
@@ -93,13 +144,13 @@ export default function LeadershipPage() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
-            className="mt-20 bg-slate-50 rounded-3xl p-10 md:p-14"
+            className="mt-20"
           >
             <h2 className="font-heading text-2xl md:text-3xl text-slate-900 font-bold mb-10 text-center">
               Our Leadership Values
             </h2>
             <div className="grid md:grid-cols-3 gap-8 text-center">
-              <div>
+              <div className="p-6">
                 <div className="w-14 h-14 rounded-full bg-[#D4AF37]/10 flex items-center justify-center mx-auto mb-4">
                   <Heart className="w-7 h-7 text-[#D4AF37]" />
                 </div>
@@ -110,18 +161,18 @@ export default function LeadershipPage() {
                   Following Jesus' example of humble service to others.
                 </p>
               </div>
-              <div>
+              <div className="p-6">
                 <div className="w-14 h-14 rounded-full bg-[#D4AF37]/10 flex items-center justify-center mx-auto mb-4">
                   <Users className="w-7 h-7 text-[#D4AF37]" />
                 </div>
                 <h3 className="font-heading text-lg text-slate-900 font-semibold mb-2">
-                  Community Focus
+                  Unity & Love
                 </h3>
                 <p className="font-body text-slate-600 text-sm">
-                  Building genuine relationships and caring for every person.
+                  Working together in harmony for God's kingdom.
                 </p>
               </div>
-              <div>
+              <div className="p-6">
                 <div className="w-14 h-14 rounded-full bg-[#D4AF37]/10 flex items-center justify-center mx-auto mb-4">
                   <Star className="w-7 h-7 text-[#D4AF37]" />
                 </div>
