@@ -4,7 +4,7 @@ export const ministries = [
     name: "Sanctuary Youth",
     description: "Empowering the next generation to live boldly for Christ through worship, fellowship, and fun.",
     image: "https://images.pexels.com/photos/4835468/pexels-photo-4835468.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    schedule: "Fridays at 7:00 PM",
+    schedule: "1st Saturday of every month",
     icon: "Users"
   },
   {

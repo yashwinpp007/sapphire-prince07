@@ -14,11 +14,19 @@ export default function EventsPage() {
       recurring: true
     },
     {
-      title: "Youth Night",
-      date: "Every Friday",
-      time: "7:00 PM",
+      title: "Intercessory Prayers",
+      date: "Every Wednesday",
+      time: "7:30 PM - 9:00 PM",
       location: "Life Sanctuary Church",
-      description: "A night for young people to connect, worship, and grow in faith.",
+      description: "Come together for corporate prayer and seeking God's presence.",
+      recurring: true
+    },
+    {
+      title: "Youth Meeting",
+      date: "1st Saturday of Every Month",
+      time: "Check Schedule",
+      location: "Life Sanctuary Church",
+      description: "A time for young people to connect, worship, and grow in faith.",
       recurring: true
     },
     {
@@ -27,14 +35,6 @@ export default function EventsPage() {
       time: "Check Schedule",
       location: "Various Locations",
       description: "Small group gatherings for deeper connection and Bible study.",
-      recurring: true
-    },
-    {
-      title: "Prayer Meeting",
-      date: "Every Wednesday",
-      time: "7:00 PM",
-      location: "Life Sanctuary Church",
-      description: "Come together for corporate prayer and seeking God's presence.",
       recurring: true
     }
   ];

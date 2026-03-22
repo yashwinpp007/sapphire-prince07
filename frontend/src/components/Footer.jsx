@@ -148,6 +148,20 @@ export default function Footer() {
                   <p className="font-body text-white/60 text-sm">4:30 PM</p>
                 </div>
               </div>
+              <div className="flex items-start gap-3">
+                <Clock className="w-5 h-5 text-[#D4AF37] mt-0.5" />
+                <div>
+                  <p className="font-body text-white font-medium">Wednesday Intercessory Prayers</p>
+                  <p className="font-body text-white/60 text-sm">7:30 PM - 9:00 PM</p>
+                </div>
+              </div>
+              <div className="flex items-start gap-3">
+                <Clock className="w-5 h-5 text-[#D4AF37] mt-0.5" />
+                <div>
+                  <p className="font-body text-white font-medium">Youth Meeting</p>
+                  <p className="font-body text-white/60 text-sm">1st Saturday of every month</p>
+                </div>
+              </div>
             </div>
           </div>
 

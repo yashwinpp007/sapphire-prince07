@@ -7,8 +7,7 @@ export default function PastorsMessagePage() {
   return (
     <div className="min-h-screen bg-white">
       {/* Hero Section */}
-      <section className="relative h-[50vh] min-h-[350px] flex items-center justify-center overflow-hidden">
-        <div className="absolute inset-0 bg-slate-900" />
+      <section className="relative h-[50vh] min-h-[350px] flex items-center justify-center overflow-hidden bg-slate-900">
         <div className="relative z-10 text-center px-6">
           <motion.span
             initial={{ opacity: 0, y: 20 }}
@@ -16,7 +15,7 @@ export default function PastorsMessagePage() {
             transition={{ duration: 0.6 }}
             className="font-accent text-[#D4AF37] text-xs tracking-[0.3em] uppercase mb-4 block"
           >
-            A Word From Our Pastor
+            A Word From Our Pastors
           </motion.span>
           <motion.h1
             initial={{ opacity: 0, y: 30 }}
@@ -44,7 +43,7 @@ export default function PastorsMessagePage() {
               <div className="relative rounded-2xl overflow-hidden shadow-xl">
                 <img
                   src={PASTOR_IMAGE}
-                  alt="Pastor"
+                  alt="Pastors Sainu and Shincy"
                   className="w-full h-auto"
                 />
               </div>
@@ -57,48 +56,56 @@ export default function PastorsMessagePage() {
               </div>
               
               <h2 className="font-heading text-2xl md:text-3xl text-slate-900 font-bold mb-6">
-                Welcome to Life Sanctuary
+                Greetings from Pastors Sainu and Shincy!
               </h2>
 
-              <div className="font-body text-slate-600 text-lg leading-relaxed space-y-6">
+              <div className="font-body text-slate-600 text-base leading-relaxed space-y-5">
                 <p>
-                  Welcome to Life Sanctuary Church! We're so glad you're here. Whether you're 
-                  exploring faith for the first time, returning after time away, or looking for 
-                  a new church home, we want you to know that you belong here.
+                  We are glad you have chosen to spend a few moments browsing our website and are 
+                  discovering a little about our church family! We are privileged to be able to share 
+                  a little about our church with you. You will find us to be a warm, loving and caring 
+                  fellowship with growing families. At LSC, you will find lots of people just like yourself. 
+                  Our congregation is made up of people from various backgrounds and walks of life.
                 </p>
 
                 <p>
-                  At Life Sanctuary, we believe that everyone has a story, and God wants to be 
-                  part of yours. Our church is a place where real people find real hope through 
-                  a real relationship with Jesus Christ. We're not perfect, but we're passionate 
-                  about pursuing God together.
+                  Together, we are discovering the powerful difference that a relationship with Jesus can 
+                  make as we meet head-on the challenges and joys of daily living. You will discover that 
+                  LSC will offer you a safe place to grow in your spiritual journey, to find support in 
+                  raising your family and offers a genuinely caring community.
                 </p>
 
                 <p>
-                  Our foundation is built on the timeless truth of God's Word, particularly the 
-                  message of Acts 2:38 — repentance, baptism in Jesus' name, and the gift of the 
-                  Holy Ghost. This isn't just our doctrine; it's our experience, and we'd love 
-                  for you to experience it too.
+                  LSC is driven by the vision that the Lord has instilled in our hearts about the Great 
+                  Harvest commissioned by the Lord Jesus which has become our primary motive. To make this 
+                  vision come true we are not only looking forward to a harvest in the nation that the Lord 
+                  has planted us, but also yearning and working towards a global harvest through our ministry. 
+                  With this vision in mind, we are moving forward with the intention of Impacting Nations not 
+                  only here at home but also across the globe.
                 </p>
 
                 <p>
-                  I invite you to join us this Sunday. Come as you are. You'll find a warm 
-                  welcome, authentic worship, and a community that genuinely cares about you. 
-                  We believe your best days are ahead, and we'd be honored to walk alongside 
-                  you on your journey.
+                  We are grateful to the Lord for all He has done in, through and for us these past years. 
+                  We are hopeful that we as a church will continue to grow in the knowledge, grace and truth 
+                  of Him more in the days ahead. We truly believe that God has even more in store for our 
+                  church and His people. It is our sincere prayer that we would abide in His word and continue 
+                  to bring forth much fruit.
                 </p>
 
+                <p>
+                  We humbly invite you to come and have a taste of what God is doing in our lives! We are 
+                  confident that you will feel loved and welcomed at LSC. While you are browsing our website, 
+                  you will learn about our programs and get a glimpse of who we are. To fully understand us, 
+                  come to a worship service or to a connect group and feel the up-close, in-person fellowship 
+                  that comes when people share time together in God's presence. We'd love to meet you and know 
+                  you. We trust that you will be exceedingly blessed.
+                </p>
+
+                <p className="text-slate-900 font-semibold italic">
+                  In His Service,
+                </p>
                 <p className="text-slate-900 font-semibold">
-                  See you soon!
-                </p>
-              </div>
-
-              <div className="mt-8 pt-8 border-t border-slate-200">
-                <p className="font-heading text-xl text-slate-900 font-semibold">
-                  Pastor
-                </p>
-                <p className="font-body text-slate-500">
-                  Life Sanctuary Church
+                  Sainu & Shincy
                 </p>
               </div>
             </div>

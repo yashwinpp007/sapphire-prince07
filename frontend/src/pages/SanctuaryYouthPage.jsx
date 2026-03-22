@@ -123,10 +123,10 @@ export default function SanctuaryYouthPage() {
                   <Calendar className="w-7 h-7 text-[#D4AF37]" />
                 </div>
                 <h3 className="font-heading text-xl text-white font-semibold mb-2">
-                  Youth Night
+                  Youth Meeting
                 </h3>
                 <p className="font-body text-white/70">
-                  Fridays at 7:00 PM
+                  1st Saturday of Every Month
                 </p>
                 <p className="font-body text-white/50 text-sm mt-2">
                   Worship, message, games & hangout
