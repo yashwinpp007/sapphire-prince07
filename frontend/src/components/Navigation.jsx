@@ -125,7 +125,7 @@ export default function Navigation({ onPlanVisit }) {
               alt="Life Sanctuary Church"
               className="h-10 w-auto transition-transform duration-300 group-hover:scale-105"
             />
-            <span className="font-heading text-lg font-semibold hidden sm:block text-white">
+            <span className="font-gotham text-lg font-semibold hidden sm:block text-white uppercase tracking-wide">
               Life Sanctuary Church
             </span>
           </Link>

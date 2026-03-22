@@ -36,8 +36,8 @@ export default function Hero({ onPlanVisit }) {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.2 }}
         >
-          <span className="font-accent text-[#D4AF37] text-xs md:text-sm tracking-[0.3em] uppercase mb-6 block">
-            Welcome to Life Sanctuary
+          <span className="font-gotham text-[#D4AF37] text-xs md:text-sm tracking-[0.3em] uppercase mb-6 block">
+            Welcome to Life Sanctuary Church
           </span>
         </motion.div>
 

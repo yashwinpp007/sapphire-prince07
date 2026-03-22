@@ -44,7 +44,8 @@ body {
 }
 
 h1, h2, h3, h4, h5, h6 {
-  font-family: 'Playfair Display', serif;
+  font-family: 'Montserrat', 'Gotham', -apple-system, sans-serif;
+  font-weight: 700;
 }
 
 .font-accent {
@@ -52,7 +53,8 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .font-heading {
-  font-family: 'Playfair Display', serif;
+  font-family: 'Montserrat', 'Gotham', -apple-system, sans-serif;
+  font-weight: 700;
 }
 
 .font-body {
@@ -62,7 +64,7 @@ h1, h2, h3, h4, h5, h6 {
 .font-gotham {
   font-family: 'Montserrat', 'Gotham', -apple-system, sans-serif;
   font-weight: 700;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.02em;
 }
 
 /* Custom Scrollbar */

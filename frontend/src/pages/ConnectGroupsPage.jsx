@@ -47,7 +47,7 @@ export default function ConnectGroupsPage() {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.2 }}
-            className="font-heading text-5xl md:text-7xl text-white font-bold"
+            className="font-gotham text-5xl md:text-7xl text-white uppercase tracking-wide"
           >
             Connect Groups
           </motion.h1>
